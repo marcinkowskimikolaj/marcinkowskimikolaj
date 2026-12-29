@@ -1,0 +1,30 @@
+/* Wspólny styl grafik README. Projekt zmienia tylko --akcent, tapetę i motyw. */
+@font-face{font-family:"DM Sans";font-weight:100 1000;src:url(DMSans.ttf)}
+:root{--tusz:#25262A;--szary:#62646B;--linia:#DADBDD;--tlo:#F3F3F4;--akcent:#C2501F}
+*{box-sizing:border-box;margin:0}
+body{width:1600px;overflow:hidden;background:var(--tlo);color:var(--tusz);font:500 26px/1.3 "DM Sans";letter-spacing:-.015em;font-optical-sizing:none;position:relative}
+h1{font-size:58px;font-weight:700;letter-spacing:-.035em;line-height:1.08}
+h2{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+p,small{font-size:26px;color:var(--szary);font-weight:450;line-height:1.3}
+.plansza{padding:48px 42px;display:flex;flex-direction:column;gap:46px;height:100%}
+.plansza>h1{padding-left:9px}
+.karta{background:#fff;border:2px solid var(--linia);border-radius:25px;padding:28px}
+.glowna{border:4px solid var(--akcent)}
+/* rząd kart ze strzałkami: <div class="kroki"><div class="karta krok">…</div><i class="strzalka"></i>… */
+.kroki{display:flex;align-items:stretch;max-height:350px;flex:1}
+.krok{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:52px 12px 40px}
+.krok img,.ikona{width:88px;height:88px;margin-bottom:12px}
+.strzalka{width:48px;flex:none;align-self:center;height:30px;background:no-repeat center/34px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26' fill='none' stroke='%2362646B' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 13h30M21 2l11 11-11 11'/%3E%3C/svg%3E")}
+/* ikony lucide wstawiaj jako <svg class="ikona">; element z klasą a dostaje akcent */
+svg.ikona{fill:none;stroke:var(--tusz);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.ikona .a{stroke:var(--akcent)}
+/* baner 1600x640: tekst z lewej, scena z prawej */
+.baner{height:640px;background:center/cover url(tapeta.png)}
+.baner .tekst{position:absolute;left:60px;top:62px;width:560px}
+.baner .znak{display:flex;align-items:center;gap:18px;font-size:46px;font-weight:650;letter-spacing:-.04em;margin-bottom:40px}
+.baner .znak img{width:56px;height:56px}
+.baner h1{font-size:80px;line-height:1.06;letter-spacing:-.04em}
+.baner p{font-size:36px;line-height:1.28;margin-top:36px;color:#4A4C52}
+.cien{box-shadow:0 10px 28px rgba(20,22,30,.16),0 1px 3px rgba(20,22,30,.1)}
+/* linie mapy: svg na całą planszę, pod kartami */
+svg.linie{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--akcent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
